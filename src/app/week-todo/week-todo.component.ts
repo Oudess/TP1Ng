@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TodoComponent } from '../todo/todo.component';
 
 @Component({
   selector: 'app-week-todo',
+  // depuis Angular 19, standalone vaut true par défaut je n'ai pas besoin de le mettre fsa5thom fl componnets lokhrin 
   standalone: true,
   imports: [TodoComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <p class="small mb-1">week todo</p>
     <div class="row justify-content-center g-4">

@@ -6,6 +6,8 @@ export class Cv {
     public age: number,
     public cin: string,
     public job: string,
-    public path: string
+    public path: string,
+    public description: string = '',
+    public quote: string = ''
   ) {}
 }

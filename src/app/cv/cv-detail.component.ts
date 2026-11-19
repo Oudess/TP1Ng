@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Cv } from '../models/cv.model';
 import { EmbaucheService } from '../services/embauche.service';
 import { DefaultImagePipe } from '../pipes/default-image.pipe';
@@ -9,9 +9,9 @@ import { DefaultImagePipe } from '../pipes/default-image.pipe';
  */
 @Component({
   selector: 'app-cv-detail',
-  standalone: true,
   imports: [DefaultImagePipe],
   styleUrl: './cv-detail.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (cv) {
       <div class="card-container">
@@ -23,9 +23,7 @@ import { DefaultImagePipe } from '../pipes/default-image.pipe';
               <img class="avatar" [src]="cv.path | defaultImage" [alt]="cv.name" />
               <h4 class="fw-normal mt-3 mb-0">{{ cv.firstname }} {{ cv.name }}</h4>
               <p class="small text-muted">{{ cv.job }}</p>
-              <p class="small px-4 mt-4">
-                "Passionné par mon métier, je cherche toujours à apprendre et à relever de nouveaux défis."
-              </p>
+              <p class="small px-4 mt-4">{{ cv.description }}</p>
             </div>
             <div class="face-footer text-muted small">Auto Rotation</div>
           </div>
@@ -33,7 +31,7 @@ import { DefaultImagePipe } from '../pipes/default-image.pipe';
           <!-- BACK -->
           <div class="face back text-center">
             <p class="small text-muted fst-italic border-bottom pb-2 mx-3 mt-3">
-              "To be or not to be, this is my awesome motto!"
+              "{{ cv.quote }}"
             </p>
             <h5 class="fw-normal mt-4">Job Description</h5>
             <p class="small">{{ cv.job }}</p>

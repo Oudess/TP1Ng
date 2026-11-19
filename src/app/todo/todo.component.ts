@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Todo } from '../models/todo.model';
@@ -6,9 +6,9 @@ import { TodoService } from '../services/todo.service';
 
 @Component({
   selector: 'app-todo',
-  standalone: true,
   imports: [FormsModule, NgTemplateOutlet],
   providers: [TodoService],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @if (compact) {
       <!-- WeekTodo: one small column per day -->
@@ -37,7 +37,9 @@ import { TodoService } from '../services/todo.service';
       <ul class="list-group">
         @for (todo of todos; track todo) {
           <li class="list-group-item d-flex justify-content-between align-items-center small">
-            <span><strong>{{ todo.name }}</strong> : {{ todo.content }}</span>
+            <span
+              ><strong>{{ todo.name }}</strong> : {{ todo.content }}</span
+            >
             <button class="btn btn-danger btn-sm py-0" (click)="deleteTodo(todo)">x</button>
           </li>
         }

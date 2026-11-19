@@ -1,24 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgStyle } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-mini-word',
-  standalone: true,
   imports: [FormsModule, NgStyle],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <p class="mt-4 mb-2"
-       [ngStyle]="{ color: couleur, 'font-size.px': taille, 'font-family': police }">
+    <p
+      class="mt-4 mb-2"
+      [ngStyle]="{ color: couleur, 'font-size.px': taille, 'font-family': police }"
+    >
       Test
     </p>
     <div class="row g-2">
       <div class="col">
-        <input type="color" class="form-control form-control-color w-100"
-               [(ngModel)]="couleur" />
+        <input type="color" class="form-control form-control-color w-100" [(ngModel)]="couleur" />
       </div>
       <div class="col">
-        <input type="number" class="form-control" min="8" max="100"
-               [(ngModel)]="taille" />
+        <input type="number" class="form-control" min="8" max="100" [(ngModel)]="taille" />
       </div>
       <div class="col">
         <select class="form-select" [(ngModel)]="police">
