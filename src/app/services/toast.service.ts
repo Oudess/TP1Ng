@@ -8,7 +8,7 @@ export interface Toast {
   message: string;
 }
 
-/** Minimal toastr-like service: stacked toasts in the top-right corner. */
+
 @Injectable({ providedIn: 'root' })
 export class ToastService {
   readonly toasts = signal<Toast[]>([]);

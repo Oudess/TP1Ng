@@ -57,11 +57,16 @@ export class TodoComponent {
   addTodo(): void {
     if (!this.name.trim()) return;
     this.todoService.addTodo(new Todo(this.name, this.content));
+    console.log('Todo added:', this.name, this.content);
     this.name = '';
     this.content = '';
+    
   }
 
   deleteTodo(todo: Todo): void {
+    const name=todo.name
+    const content=todo.content
     this.todoService.deleteTodo(todo);
+    console.log('Todo deleted:',name , content);
   }
 }
