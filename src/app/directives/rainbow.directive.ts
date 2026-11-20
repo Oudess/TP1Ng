@@ -1,13 +1,17 @@
-import { Directive, HostBinding, HostListener } from '@angular/core';
+import { Directive } from '@angular/core';
 
 @Directive({
   selector: 'input[appRainbow]',
+  host: {
+    '[style.color]': 'color',
+    '[style.borderColor]': 'borderColor',
+    '(keyup)': 'onKeyUp()',
+  },
 })
 export class RainbowDirective {
-  @HostBinding('style.color') color = 'black';
-  @HostBinding('style.borderColor') borderColor = 'black';
+  color = 'black';
+  borderColor = 'black';
 
-  @HostListener('keyup')
   onKeyUp(): void {
     this.color = this.randomColor();
     this.borderColor = this.randomColor();
