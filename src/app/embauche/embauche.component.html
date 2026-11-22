@@ -1,0 +1,13 @@
+@if (embauches().length) {
+  <div class="panel mt-4">
+    <p class="small mb-1">Liste des cv pré embauchées:</p>
+    <div class="list-group">
+      @for (cv of embauches(); track cv.id) {
+        <div class="list-group-item bg-transparent d-flex align-items-center">
+          <img [src]="cv.path | defaultImage" [alt]="cv.name" class="rounded-circle me-1" />
+          <span class="small">{{ cv.firstname }} {{ cv.name }}</span>
+        </div>
+      }
+    </div>
+  </div>
+}

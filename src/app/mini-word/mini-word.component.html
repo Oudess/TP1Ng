@@ -1,0 +1,23 @@
+<!-- ngStyle est en "soft deprecation" depuis Angular 19 :
+     on utilise le binding natif [style] qui accepte le même objet de styles. -->
+<p
+  class="mt-4 mb-2"
+  [style]="{ color: couleur(), 'font-size': taille() + 'px', 'font-family': police() }"
+>
+  Test
+</p>
+<div class="row g-2">
+  <div class="col">
+    <input type="color" class="form-control form-control-color w-100" [(ngModel)]="couleur" />
+  </div>
+  <div class="col">
+    <input type="number" class="form-control" min="8" max="100" [(ngModel)]="taille" />
+  </div>
+  <div class="col">
+    <select class="form-select" [(ngModel)]="police">
+      @for (p of polices; track p) {
+        <option [value]="p">{{ p }}</option>
+      }
+    </select>
+  </div>
+</div>

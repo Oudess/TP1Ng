@@ -1,0 +1,9 @@
+<div class="row g-3">
+  <div class="col-md-6">
+    <app-cv-list [cvs]="cvs()" (selectCv)="selectedCv.set($event)" />
+  </div>
+  <div class="col-md-6">
+    <app-cv-detail [cv]="selectedCv()" />
+  </div>
+</div>
+<app-embauche />

@@ -1,20 +1,22 @@
-import { Directive } from '@angular/core';
+import { Directive, signal } from '@angular/core';
 
 @Directive({
-  selector: 'input[appRainbow]',
+  // La directive ne s'instancie que sur les champs de saisie de texte
+  selector: 'input[type=text][appRainbow], textarea[appRainbow]',
+  // Angular 22 : propriété host au lieu de @HostBinding / @HostListener
   host: {
-    '[style.color]': 'color',
-    '[style.borderColor]': 'borderColor',
+    '[style.color]': 'color()',
+    '[style.borderColor]': 'borderColor()',
     '(keyup)': 'onKeyUp()',
   },
 })
 export class RainbowDirective {
-  color = 'black';
-  borderColor = 'black';
+  readonly color = signal('black');
+  readonly borderColor = signal('black');
 
   onKeyUp(): void {
-    this.color = this.randomColor();
-    this.borderColor = this.randomColor();
+    this.color.set(this.randomColor());
+    this.borderColor.set(this.randomColor());
   }
 
   private randomColor(): string {

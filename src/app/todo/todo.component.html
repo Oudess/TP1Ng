@@ -1,0 +1,26 @@
+<div class="row">
+  <!-- Liste des todos (sous le formulaire en mode compact) -->
+  <div [class]="compact() ? 'col-12 order-2' : 'col-md-6'">
+    <ul class="list-group">
+      @for (todo of todos(); track todo) {
+        <li class="list-group-item d-flex justify-content-between align-items-center small">
+          <span
+            ><strong>{{ todo.name }}</strong> : {{ todo.content }}</span
+          >
+          <button class="btn btn-danger btn-sm py-0" (click)="deleteTodo(todo)">x</button>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <!-- Formulaire d'ajout -->
+  <div [class]="compact() ? 'col-12 order-1 mb-2' : 'col-md-6'">
+    <label class="form-label small mb-0">name</label>
+    <input class="form-control mb-1" [class.form-control-sm]="compact()" [(ngModel)]="name" />
+    <label class="form-label small mb-0">content</label>
+    <input class="form-control mb-2" [class.form-control-sm]="compact()" [(ngModel)]="content" />
+    <button class="btn btn-primary btn-sm" (click)="addTodo()">
+      {{ compact() ? 'add' : 'Add Todo' }}
+    </button>
+  </div>
+</div>

@@ -3,8 +3,13 @@
     <a class="navbar-brand" routerLink="/">CvTech</a>
     <ul class="navbar-nav me-2">
       <li class="nav-item">
-        <a class="nav-link small" routerLink="/" routerLinkActive="active"
-           [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        <a
+          class="nav-link small"
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >Home</a
+        >
       </li>
       <li class="nav-item">
         <a class="nav-link small" routerLink="/cv" routerLinkActive="active">Cv</a>
@@ -24,14 +29,12 @@
       <li class="nav-item">
         <a class="nav-link small" routerLink="/rainbow" routerLinkActive="active">Rainbow</a>
       </li>
-
     </ul>
-
   </nav>
   <hr />
 
   <main class="my-3">
-    <router-outlet></router-outlet>
+    <router-outlet />
   </main>
 
   <footer class="mt-4">
@@ -40,4 +43,4 @@
   </footer>
 </div>
 
-<app-toast></app-toast>
+<app-toast />

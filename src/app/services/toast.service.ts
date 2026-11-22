@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Service, signal } from '@angular/core';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
 
@@ -8,10 +8,10 @@ export interface Toast {
   message: string;
 }
 
-
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ToastService {
-  readonly toasts = signal<Toast[]>([]);
+  readonly #toasts = signal<Toast[]>([]);
+  readonly toasts = this.#toasts.asReadonly();
   private nextId = 0;
 
   success(message: string): void { this.show(message, 'success'); }
@@ -21,11 +21,11 @@ export class ToastService {
 
   show(message: string, type: ToastType = 'info', duration = 4000): void {
     const toast: Toast = { id: this.nextId++, type, message };
-    this.toasts.update((list) => [...list, toast]);
+    this.#toasts.update((list) => [...list, toast]);
     setTimeout(() => this.remove(toast.id), duration);
   }
 
   remove(id: number): void {
-    this.toasts.update((list) => list.filter((t) => t.id !== id));
+    this.#toasts.update((list) => list.filter((t) => t.id !== id));
   }
 }

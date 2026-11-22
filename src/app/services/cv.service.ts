@@ -1,9 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Service, signal } from '@angular/core';
 import { Cv } from '../models/cv.model';
 
-@Injectable({ providedIn: 'root' })
+// Angular 22 : @Service() = raccourci de @Injectable({ providedIn: 'root' })
+@Service()
 export class CvService {
-  private cvs: Cv[] = [
+  readonly #cvs = signal<Cv[]>([
     new Cv(
       1, 'Trabelsi', 'Yasmine', 26, '55667788', 'Designer UI/UX', '',
       'Je conçois des interfaces simples et élégantes, centrées sur les besoins des utilisateurs.',
@@ -29,9 +30,12 @@ export class CvService {
       'Développeuse front et back, j\'aime transformer une idée en application complète.',
       'Le code propre est écrit pour les humains, pas pour les machines.'
     ),
-  ];
+  ]);
+
+  /** Liste des cvs exposée en lecture seule (asReadonly). */
+  readonly cvs = this.#cvs.asReadonly();
 
   getCvs(): Cv[] {
-    return this.cvs;
+    return this.#cvs();
   }
 }
