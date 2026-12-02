@@ -1,22 +1,25 @@
 import { SchemaPath, validate } from '@angular/forms/signals';
 
-/** Emails refusés par le formulaire de login. */
 export const BLACKLISTED_EMAILS: readonly string[] = [
-  'admin@cvtech.tn',
-  'test@test.com',
-  'spam@gmail.com',
+  '@insat.ucar.tn', // Bloque tous les emails de ce domaine
+  'tesnime.jamali@gmail.com',
 ];
 
-/**
- * Validateur personnalisé Signal Forms : refuse les emails de la liste noire.
- * S'utilise comme les validateurs intégrés : blacklist(form.email).
- */
 export function blacklist(
   path: SchemaPath<string>,
-  emails: readonly string[] = BLACKLISTED_EMAILS,
+  entries: readonly string[] = BLACKLISTED_EMAILS,
   message = 'Cet email est blacklisté'
 ): void {
-  validate(path, ({ value }) =>
-    emails.includes(value().trim().toLowerCase()) ? { kind: 'blacklist', message } : null
-  );
+  const normalizedEntries = entries.map((entry) => entry.trim().toLowerCase());
+
+  validate(path, ({ value }) => {
+    const email = value().trim().toLowerCase();
+    if (!email) return null;
+
+    const isBlacklisted = normalizedEntries.some((entry) =>
+      entry.startsWith('@') ? email.endsWith(entry) : email === entry
+    );
+
+    return isBlacklisted ? { kind: 'blacklist', message } : null;
+  });
 }
